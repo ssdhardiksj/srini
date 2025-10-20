@@ -14,12 +14,12 @@ Add these in your Vercel project settings:
 
 ```
 NODE_ENV=production
-VITE_API_URL=https://your-backend-url.com
+VITE_API_URL=https://your-backend-url.com  # IMPORTANT: Set this to your backend URL
 ```
 
 ### Build Settings
 - **Build Command**: `npm run build`
-- **Output Directory**: `dist/client`
+- **Output Directory**: `client/dist/client`
 - **Install Command**: `npm install`
 
 ## Backend Deployment Options
@@ -57,11 +57,11 @@ VITE_API_URL=https://your-backend-url.com
 1. **Deploy Backend First**
    - Choose Railway, Render, or Heroku
    - Set all environment variables
-   - Note the backend URL
+   - Note the backend URL (e.g., https://your-app-name.up.railway.app)
 
 2. **Update Frontend Config**
    - Update API calls to use your backend URL
-   - Set `VITE_API_URL` environment variable
+   - Set `VITE_API_URL` environment variable in Vercel to your backend URL
 
 3. **Deploy Frontend**
    - Deploy to Vercel
@@ -84,7 +84,7 @@ GOOGLE_CALLBACK_URL=https://your-backend-url.com/auth/google/callback
 ### Frontend (Vercel)
 ```
 NODE_ENV=production
-VITE_API_URL=https://your-backend-url.com
+VITE_API_URL=https://your-backend-url.com  # This is crucial for API calls to work
 ```
 
 ## Security Notes
@@ -92,3 +92,19 @@ VITE_API_URL=https://your-backend-url.com
 - Use strong, unique secrets for JWT and sessions
 - Ensure MongoDB Atlas IP whitelist includes your deployment platform
 - Set up proper CORS configuration for production
+
+## Testing Your Deployment
+After deploying both frontend and backend:
+
+1. Visit your frontend URL
+2. Try to load products - they should now load from your backend
+3. Test authentication (login/signup)
+4. Test all API endpoints
+
+## Troubleshooting
+If products still won't load:
+
+1. Check browser console for API call errors
+2. Verify `VITE_API_URL` is set correctly in Vercel
+3. Ensure backend CORS is configured properly
+4. Check backend logs for any errors

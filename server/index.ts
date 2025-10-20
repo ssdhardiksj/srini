@@ -3,12 +3,23 @@ dotenv.config();
 
 import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
+import cors from "cors";
 // import { WebSocketServer } from 'ws'; // Disabled due to compatibility issues
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { initializeStorage } from "./storage";
+import passport, { configureGoogleOAuth } from "./auth";
 
 const app = express();
+
+// Add CORS configuration for separate frontend/backend deployment
+const corsOptions = {
+  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -26,9 +37,8 @@ app.use(session({
   }
 }));
 
-// Initialize Passport
-const { default: passport, configureGoogleOAuth } = await import("./auth");
-configureGoogleOAuth(); // Configure Google OAuth after env vars are loaded
+// Configure Google OAuth after env vars are loaded
+configureGoogleOAuth();
 app.use(passport.initialize());
 app.use(passport.session());
 
